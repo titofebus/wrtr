@@ -101,3 +101,13 @@ needs Google brand verification).
 7. Local businesses: follow `references/local-seo-playbook.md` (operating
    model, canonical NAP, GBP/Bing/Apple, schema, reviews, citations). Fill the
    `local_seo` config block and run `local_schema_check.py` after deploys.
+
+## Docs stay evergreen
+
+Any doc this skill writes or edits (AGENTS.md/CLAUDE.md, a README, `docs/`,
+`skill/`, a site repo's docs) states rules and run-time lookups in the
+present tense. Never write issue ids, PR numbers, dates, commit hashes, bug
+lists, open-item lists or "what changed" notes into it: issues live in the
+tracker, findings in a dated report, history in `git log`. In wrtr,
+`tests/test_docs_evergreen.py` (`docs-evergreen`) grades every doc and
+blocks the push on a snapshot.

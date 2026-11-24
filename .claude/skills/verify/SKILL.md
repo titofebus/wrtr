@@ -44,3 +44,13 @@ same gate over every post.
 
 The unit suite passes, any gate change was scored on a real draft, and the
 reply says which checks ran and which were not run.
+
+## Docs stay evergreen
+
+Any doc this work writes or edits (AGENTS.md/CLAUDE.md, a README, `docs/`,
+`skill/`, a site repo's docs) states rules and run-time lookups in the
+present tense. Never write issue ids, PR numbers, dates, commit hashes, bug
+lists, open-item lists or "what changed" notes into it: issues live in the
+tracker, findings in a dated report, history in `git log`. In wrtr,
+`tests/test_docs_evergreen.py` (`docs-evergreen`) grades every doc and
+blocks the push on a snapshot.

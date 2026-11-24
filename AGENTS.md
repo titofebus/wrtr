@@ -256,11 +256,15 @@ site's `niche_generic_words`).
    gate passes for real.
 7. **wrtr stays brand-agnostic.** Brand specifics live in `sites/*.yaml`,
    never in scripts.
-8. **Skills and docs are evergreen.** They describe how things work now
-   and hold rules plus the lookups that find current state at run time:
-   never tracker issue ids, PR numbers, dates, commit hashes, bug lists or
-   "open items" lists (those live in the tracker, dated reports or
-   `git log`). `tests/test_skill_evergreen.py` enforces it for `skill/`.
+8. **Every doc edit stays evergreen.** Whoever edits a doc (a lane, a
+   routine, an audit, a hand edit), AGENTS.md/CLAUDE.md, the READMEs,
+   `docs/`, `skill/` and the agent skills describe how things work now and
+   hold rules plus the lookups that find current state at run time: never
+   tracker issue ids, PR numbers, dates, commit hashes, bug lists, "open
+   items" lists or "what changed" notes (those live in the tracker, dated
+   reports or `git log`). `tests/test_docs_evergreen.py` grades every doc
+   and requires the rule in every skill; a dated report is exempt only
+   through its explicit record list.
 
 ## 9. Git workflow
 
@@ -276,7 +280,7 @@ site's `niche_generic_words`).
 ## 10. Tests
 
 `tests/test_seo_tools.py`, `test_wrtr_ops.py`, `test_site_config_paths.py`, `test_crawler_routes.py`,
-`test_skill_evergreen.py` (skills hold rules, never ids, dates or open-item lists):
+`test_docs_evergreen.py` (every doc holds rules, never ids, dates or open-item lists):
 offline unit tests. No network, no credentials, tmp files only.
 Fixtures use example.com URLs and queries.
 
