@@ -296,10 +296,6 @@ class ChallengeBrowser:
             f.cancel()
             return ('', None, 'challenge fetch: %s' % str(e)[:160])
 
-    @property
-    def init_error(self):
-        return self._init_error
-
     def close(self):
         if self._closed:
             return

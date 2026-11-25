@@ -3851,12 +3851,6 @@ def crawl_site():
         in_flight = {}  # future -> (url, depth)
         consecutive_errors = 0
 
-        def _visit(url):
-            visited.add(url)
-            alt = _crawl_slash_alt(url)
-            if alt:
-                visited.add(alt)
-
         def _dequeue_next():
             """Pop the next URL that passes filters + robots. Returns (url, depth) or None.
             URLs are added to `visited` at enqueue time now (to prevent the same URL
