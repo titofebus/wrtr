@@ -169,8 +169,8 @@ Three touchpoints, all in the normal loop:
    then covered questions to verify for citability. Run it monthly or
    when entering a new topic area.
 
-What wrtr deliberately does NOT do for AEO: `llms.txt` generation. The
-2026 evidence says published llms.txt files are near-never requested by AI
+What wrtr deliberately does NOT do for AEO: `llms.txt` generation. Current
+evidence says published llms.txt files are near-never requested by AI
 crawlers and show no measurable citation lift. It is a 30-minute,
 low-cost site-side bet, not a content strategy. Don't sell it as one.
 
