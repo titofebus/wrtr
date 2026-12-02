@@ -9,7 +9,6 @@ Usage: .venv/bin/python keyword_miner.py "best running shoes"
 import os
 import re
 import sys
-import urllib.parse
 
 import requests
 

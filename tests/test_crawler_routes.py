@@ -32,5 +32,29 @@ class CrawlerRoutes(unittest.TestCase):
                       crawler.sitemap_analyse)
 
 
+class UrlTrapProbe(unittest.TestCase):
+    def test_soft_404_probe_reads_the_served_title(self):
+        # A 200 on the random-token probe is a soft 404: the probe records
+        # the served page's title so the report can say what it served.
+        class _Resp:
+            status_code = 200
+            text = "<html><head><title>Home | Example</title></head></html>"
+
+        class _Session:
+            def get(self, url, **kwargs):
+                return _Resp()
+
+        results = [{"url": "https://example.com/about/", "status_code": 200,
+                    "title": "Home | Example"}]
+        out = crawler._probe_url_traps("https://example.com", results, _Session())
+        self.assertTrue(out["soft_404"])
+        self.assertTrue(out["nested_trap"])
+        for probe in out["probes"]:
+            self.assertNotIn("error", probe, probe)
+            self.assertEqual(probe.get("title"), "Home | Example")
+        self.assertEqual(out["probes"][1].get("serves"),
+                         "same content as https://example.com/about/")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -94,7 +94,7 @@ def check_correctness(site_label, results, sitemap_reports, nd_pairs, nd_stats):
             f"near-dup ({len(nd_pairs)} pairs): all similarity >= {thr*100:.0f}%")
         bad = [p for p in nd_pairs if norm(p.get('url_a','')) not in by_norm or norm(p.get('url_b','')) not in by_norm]
         (ok if not bad else lambda l: fail(l, f"{len(bad)} reference URLs not in crawl"))(
-            f"near-dup pairs: both endpoints in crawl results")
+            "near-dup pairs: both endpoints in crawl results")
 
 
 def run(site):

@@ -76,7 +76,7 @@ All credential files are gitignored. Never commit them.
 
 ## Tests
 
-`tests/test_seo_tools.py`, `tests/test_wrtr_ops.py`, `tests/test_site_config_paths.py` and `tests/test_crawler_routes.py` - offline unittest cases. No network, no credentials.
+`tests/test_seo_tools.py`, `tests/test_wrtr_ops.py`, `tests/test_site_config_paths.py`, `tests/test_crawler_routes.py` and `tests/test_static_check.py` (pyflakes clean) - offline unittest cases. No network, no credentials.
 
 Run: `.venv/bin/python -m unittest discover -s tests`
 

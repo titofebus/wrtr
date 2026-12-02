@@ -358,9 +358,9 @@ def main(site_slug=None, save_pick=True):
                      f"{d['impressions']:.0f} ({di:+.0f})")
             L.append(trend)
             if prev_pick.get("kind") in (orig_kind, kind_pick):
-                L.append(f"Note: same pick as last week - if the action was "
-                         f"already taken, keep tracking the trend; if not, "
-                         f"say so explicitly in the chat report so the owner can decide.")
+                L.append("Note: same pick as last week - if the action was "
+                         "already taken, keep tracking the trend; if not, "
+                         "say so explicitly in the chat report so the owner can decide.")
         elif prev_pick:
             L.append(f"Last week's pick was `{prev_pick['query']}` "
                      f"(pos {prev_pick['position']:.1f} on {prev_pick['date']}) - "

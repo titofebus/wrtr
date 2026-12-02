@@ -280,7 +280,8 @@ site's `niche_generic_words`).
 ## 10. Tests
 
 `tests/test_seo_tools.py`, `test_wrtr_ops.py`, `test_site_config_paths.py`, `test_crawler_routes.py`,
-`test_docs_evergreen.py` (every doc holds rules, never ids, dates or open-item lists):
+`test_docs_evergreen.py` (every doc holds rules, never ids, dates or open-item lists),
+`test_static_check.py` (pyflakes: no unused imports or variables, no undefined names):
 offline unit tests. No network, no credentials, tmp files only.
 Fixtures use example.com URLs and queries.
 

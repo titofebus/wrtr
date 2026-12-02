@@ -24,8 +24,7 @@ import time
 import logging
 import queue
 import threading
-from collections import deque, defaultdict as _dd
-from urllib.parse import urlparse, urljoin, urlunparse, parse_qs, urlencode
+from urllib.parse import urlparse, urlunparse
 from bs4 import BeautifulSoup
 import page_checks   # extra per-page crawler checks (pure, offline-testable)
 
@@ -966,7 +965,6 @@ def detect_cms(url, html=None, headers=None):
     html_sample = (html or '')[:80000]  # cap scan to first 80kb - fingerprints live in <head>
     lower = html_sample.lower()
     signals = []
-    confidence = 'low'
 
     def meta_generator():
         m = _re.search(r'<meta[^>]+name=["\']generator["\'][^>]+content=["\']([^"\']+)["\']', html_sample, _re.I)
@@ -1446,10 +1444,9 @@ def _install_js_renderer():
     import subprocess as _sp
     import sys as _sys
     import importlib
+    import importlib.util
     steps = []
-    try:
-        import playwright  # noqa: F401
-    except ImportError:
+    if importlib.util.find_spec('playwright') is None:
         steps.append(('Installing Playwright (Python package)', [_sys.executable, '-m', 'pip', 'install', '--quiet', 'playwright']))
     steps.append(('Downloading Chromium for JS rendering', [_sys.executable, '-m', 'playwright', 'install', 'chromium']))
     for label, cmd in steps:
@@ -1966,7 +1963,6 @@ def _crawl_page(url, session, domain, pw_renderer=None, ignore_noindex=False, ca
         # --- URL issues (from the source URL, not redirect target) ---
         from urllib.parse import urlparse as _urlparse2
         _parsed_url = _urlparse2(url)
-        _url_path_query = _parsed_url.path + (('?' + _parsed_url.query) if _parsed_url.query else '')
         _url_issues = []
         if any(c.isupper() for c in _parsed_url.path):
             _url_issues.append('uppercase')
@@ -3425,7 +3421,7 @@ def _probe_url_traps(base, results, session):
             entry = {'kind': kind, 'url': purl, 'status': resp.status_code}
             if resp.status_code == 200:
                 out['soft_404' if kind == 'root' else 'nested_trap'] = True
-                m = re.search(r'<title[^>]*>(.*?)</title>', resp.text[:30000], re.I | re.S)
+                m = _re.search(r'<title[^>]*>(.*?)</title>', resp.text[:30000], _re.I | _re.S)
                 title = (m.group(1).strip() if m else '')[:200]
                 if title:
                     entry['title'] = title
